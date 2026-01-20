@@ -1,0 +1,370 @@
+
+(array(['0', 'ALARM: ** ABP   44 < 45  ', 'ALARM: ** ABP   51 < 90  ',
+        'ALARM: ** ABP   52 < 85  ', 'ALARM: ** ABP   70 < 80  ',
+        'ALARM: ** ABP   71 < 85  ', 'ALARM: ** ABP   73 < 85  ',
+        'ALARM: ** ABP   74 < 80  ', 'ALARM: ** ABP   74 < 85  ',
+        'ALARM: ** ABP   75 < 80  ', 'ALARM: ** ABP   75 < 85  ',
+        'ALARM: ** ABP   77 < 80  ', 'ALARM: ** ABP   77 < 85  ',
+        'ALARM: ** ABP   78 < 80  ', 'ALARM: ** ABP   78 < 85  ',
+        'ALARM: ** ABP   80 < 85  ', 'ALARM: ** ABP   80 < 90  ',
+        'ALARM: ** ABP   81 < 85  ', 'ALARM: ** ABP   81 < 90  ',
+        'ALARM: ** ABP   82 < 85  ', 'ALARM: ** ABP   82 < 90  ',
+        'ALARM: ** ABP   83 < 85  ', 'ALARM: ** ABP   83 < 90  ',
+        'ALARM: ** ABP   84 < 85  ', 'ALARM: ** ABP   84 < 90  ',
+        'ALARM: ** ABP   85 < 90  ', 'ALARM: ** ABP   86 < 90  ',
+        'ALARM: ** ABP   87 < 90  ', 'ALARM: ** ABP   88 < 90  ',
+        'ALARM: ** ABP   89 < 90  ', 'ALARM: ** ABP  154 > 150 ',
+        'ALARM: ** ABP  161 > 145 ', 'ALARM: ** ABP  164 > 145 ',
+        'ALARM: ** ABP  165 > 150 ', 'ALARM: ** ABP  165 > 160 ',
+        'ALARM: ** ABP  166 > 160 ', 'ALARM: ** ABP  168 > 165 ',
+        'ALARM: ** ABP  170 > 165 ', 'ALARM: ** ABP  174 > 160 ',
+        'ALARM: ** ABP  174 > 165 ', 'ALARM: ** ABP  175 > 165 ',
+        'ALARM: ** ABP  177 > 150 ', 'ALARM: ** ABP  194 > 160 ',
+        'ALARM: ** ABP  201 > 160 ', 'ALARM: ** ABP  212 > 170 ',
+        'ALARM: ** ABP  233 > 165 ', 'ALARM: ** ABP  237 > 165 ',
+        'ALARM: ** ABP  261 > 150 ', 'ALARM: ** ABP  264 > 170 ',
+        'ALARM: ** ABP  283 > 170 ', 'ALARM: ** HR  64 <  65   ',
+        'ALARM: ** HR  69 <  70   ', 'ALARM: ** HR 127 > 125   ',
+        'ALARM: ** HR 132 > 125   ', 'ALARM: ** HR 135 > 125   ',
+        'ALARM: ** HR 135 > 130   ', 'ALARM: ** HR 136 > 125   ',
+        'ALARM: ** HR 142 > 125   ', 'ALARM: ** HR 142 > 140   ',
+        'ALARM: ** HR 145 > 140   ', 'ALARM: ** HR 146 > 140   ',
+        'ALARM: ** HR 146 > 145   ', 'ALARM: ** HR 149 > 145   ',
+        'ALARM: ** HR 167 > 135   ', 'ALARM: ** IRREGULAR HR   ',
+        'ALARM: ** MISSED BEATS   ', 'ALARM: ** MULTIFORM VPBs ',
+        'ALARM: ** NBP   73 < 90  ', 'ALARM: ** PAIR VPBs      ',
+        'ALARM: ** PAP  135 > 95  ', 'ALARM: ** RUN VPBs 3 - 9 ',
+        'ALARM: ** ST1   1.2>0.8  ', 'ALARM: ** ST2   0.1<0.2  ',
+        'ALARM: ** ST2   0.7>0.6  ', 'ALARM: ** ST2   0.8>0.6  ',
+        'ALARM: ** ST2   0.9>0.6  ', 'ALARM: ** ST2   1.0>0.6  ',
+        'ALARM: ** ST2   1.2>1.0  ', 'ALARM: ** ST2   1.3>1.0  ',
+        'ALARM: ** ST3   0.8>0.6  ', 'ALARM: ** VPBs > 11/MIN  ',
+        'ALARM: ** VPBs > 5/MIN   ', 'ALARM: ***ABP DISCONNECT ',
+        'ALARM: ***ASYSTOLE       ', 'ALARM: ***TACHY 188 > 180',
+        'ALARM: ***TACHY 192 > 180', 'ALARM: ***TACHY 202 > 180',
+        'ALARM: ***TACHY 206 > 180', 'ALARM: ***VENT FIB/TACH  ',
+        'ALARM: **SpO2   83 < 90  ', 'ALARM: **SpO2   84 < 92  ',
+        'ALARM: **SpO2   85 < 90  ', 'ALARM: **SpO2   86 < 90  ',
+        'ALARM: **SpO2   87 < 90  ', 'ALARM: **SpO2   88 < 90  ',
+        'ALARM: **SpO2   89 < 90  ', 'ALARM: **SpO2   89 < 92  ',
+        'ALARM: **SpO2   90 < 92  ', 'ALARM: **SpO2   91 < 92  ',
+        'IRREGULAR HR   \r', 'PAIR VPBs      \r', 'ST3   0.8>0.6  \r',
+        'VPBs > 5/MIN   \r', 'off', 'on'], dtype='<U25'),
+
+
+
+
+
+
+
+def load_parameter(db):
+    """
+    param:
+    output ---- list of arrays
+    """
+    if db == 'DS1':
+        A = np.load(f"NPY//{db}//ACC_1.npy", allow_pickle=True)/100
+        B = np.load(f"NPY//{db}//PPV_1.npy", allow_pickle=True)/100
+        C = np.load(f"NPY//{db}//NPV_1.npy", allow_pickle=True)/100
+        D = np.load(f"NPY//{db}//REC_1.npy", allow_pickle=True)/100
+        E = np.load(f"NPY//{db}//ACC_2.npy", allow_pickle=True)
+        F = np.load(f"NPY//{db}//PPV_2.npy", allow_pickle=True)
+        G = np.load(f"NPY//{db}//NPV_2.npy", allow_pickle=True)
+        H = np.load(f"NPY//{db}//REC_2.npy", allow_pickle=True)
+
+        A_ = A[[0, 1, 2, 3, 12, 13, 14, 19], :]
+        B_ = B[[0, 1, 2, 3, 12, 13, 14, 19], :]
+        C_ = C[[0, 1, 2, 3, 12, 13, 14, 19], :]
+        D_ = D[[0, 1, 2, 3, 12, 13, 14, 19], :]
+        E_ = E[[0, 1, 2, 3, 12, 13, 14, 19], :]
+        F_ = F[[0, 1, 2, 3, 12, 13, 14, 19], :]
+        G_ = G[[0, 1, 2, 3, 12, 13, 14, 19], :]
+        H_ = H[[0, 1, 2, 3, 12, 13, 14, 19], :]
+
+        A1_ = A[[15, 16, 17, 18, 19], :]
+        B1_ = B[[15, 16, 17, 18, 19], :]
+        C1_ = C[[15, 16, 17, 18, 19], :]
+        D1_ = D[[15, 16, 17, 18, 19], :]
+        E1_ = E[[15, 16, 17, 18, 19], :]
+        F1_ = F[[15, 16, 17, 18, 19], :]
+        G1_ = G[[15, 16, 17, 18, 19], :]
+        H1_ = H[[15, 16, 17, 18, 19], :]
+
+        A = np.vstack((A_[:-1, :], A1_))
+        B = np.vstack((B_[:-1, :], B1_))
+        C = np.vstack((C_[:-1, :], C1_))
+        D = np.vstack((D_[:-1, :], D1_))
+        E = np.vstack((E_[:-1, :], E1_))
+        F = np.vstack((F_[:-1, :], F1_))
+        G = np.vstack((G_[:-1, :], G1_))
+        H = np.vstack((H_[:-1, :], H1_))
+
+
+        np.save(f"Analysis/Physionet/ACC_1.npy", A)
+        np.save(f"Analysis/Physionet/PPV_1.npy", B)
+        np.save(f"Analysis/Physionet/NPV_1.npy", C)
+        np.save(f"Analysis/Physionet/REC_1.npy", D)
+        np.save(f"Analysis/Physionet/ACC_2.npy", E)
+        np.save(f"Analysis/Physionet/PPV_2.npy", F)
+        np.save(f"Analysis/Physionet/NPV_2.npy", G)
+        np.save(f"Analysis/Physionet/REC_2.npy", H)
+    else:
+        A = np.load(f"NPY//{db}//ACC_1.npy", allow_pickle=True)
+        B = np.load(f"NPY//{db}//PPV_1.npy", allow_pickle=True)
+        C = np.load(f"NPY//{db}//NPV_1.npy", allow_pickle=True)
+        D = np.load(f"NPY//{db}//REC_1.npy", allow_pickle=True)
+        E = np.load(f"NPY//{db}//ACC_2.npy", allow_pickle=True)
+        F = np.load(f"NPY//{db}//PPV_2.npy", allow_pickle=True)
+        G = np.load(f"NPY//{db}//NPV_2.npy", allow_pickle=True)
+        H = np.load(f"NPY//{db}//REC_2.npy", allow_pickle=True)
+
+        A_ = A[[0, 1, 2, 3, 12, 13, 14, 19], :]
+        B_ = B[[0, 1, 2, 3, 12, 13, 14, 19], :]
+        C_ = C[[0, 1, 2, 3, 12, 13, 14, 19], :]
+        D_ = D[[0, 1, 2, 3, 12, 13, 14, 19], :]
+        E_ = E[[0, 1, 2, 3, 12, 13, 14, 19], :]
+        F_ = F[[0, 1, 2, 3, 12, 13, 14, 19], :]
+        G_ = G[[0, 1, 2, 3, 12, 13, 14, 19], :]
+        H_ = H[[0, 1, 2, 3, 12, 13, 14, 19], :]
+
+        A1_ = A[[15, 16, 17, 18, 19], :]
+        B1_ = B[[15, 16, 17, 18, 19], :]
+        C1_ = C[[15, 16, 17, 18, 19], :]
+        D1_ = D[[15, 16, 17, 18, 19], :]
+        E1_ = E[[15, 16, 17, 18, 19], :]
+        F1_ = F[[15, 16, 17, 18, 19], :]
+        G1_ = G[[15, 16, 17, 18, 19], :]
+        H1_ = H[[15, 16, 17, 18, 19], :]
+
+        A = np.vstack((A_[:-1, :], A1_))
+        B = np.vstack((B_[:-1, :], B1_))
+        C = np.vstack((C_[:-1, :], C1_))
+        D = np.vstack((D_[:-1, :], D1_))
+        E = np.vstack((E_[:-1, :], E1_))
+        F = np.vstack((F_[:-1, :], F1_))
+        G = np.vstack((G_[:-1, :], G1_))
+        H = np.vstack((H_[:-1, :], H1_))
+
+        np.save(f"Analysis/Mimic/ACC_1.npy", A)
+        np.save(f"Analysis/Mimic/PPV_1.npy", B)
+        np.save(f"Analysis/Mimic/NPV_1.npy", C)
+        np.save(f"Analysis/Mimic/REC_1.npy", D)
+        np.save(f"Analysis/Mimic/ACC_2.npy", E)
+        np.save(f"Analysis/Mimic/PPV_2.npy", F)
+        np.save(f"Analysis/Mimic/NPV_2.npy", G)
+        np.save(f"Analysis/Mimic/REC_2.npy", H)
+    # return [A_, B_, C_, D_, E_, F_, G_, H_, A1_, B1_, C1_, D1_, E1_, F1_, G1_, H1_]
+
+
+load_parameter('DS2')
+
+
+
+
+
+
+
+
+# x = np.load(f'New Dataset/Mimic/n_FeaturesMimic.npy')
+# x = np.nan_to_num(x, nan=0.0, posinf=0.0, neginf=0.0)
+# from sklearn.preprocessing import MinMaxScaler
+#
+# scaler = MinMaxScaler()
+# x = scaler.fit_transform(x)
+# print("Any NaNs?", np.isnan(x).any())
+# print("Any Infs?", np.isinf(x).any())
+# print("Min value:", np.min(x))
+# print("Max value:", np.max(x))
+# np.save(f'n_Features.npy', x)
+# y = np.load(f'New Dataset/Mimic/n_LabelsMimic.npy')
+# np.save(f'New Dataset/Mimic/n_Labels.npy', y)
+
+
+# X2 = np.load('New Dataset/Mimic/n_Features.npy')
+# # x = np.load(f'New Dataset/Mimic/n_FeaturesMimic.npy')
+# x = np.nan_to_num(X2, nan=0.0, posinf=0.0, neginf=0.0)
+# from sklearn.preprocessing import MinMaxScaler
+#
+# scaler = MinMaxScaler()
+# X2 = scaler.fit_transform(x)
+#
+# np.save('New Dataset/Mimic/n_Features.npy', X2)
+
+
+
+
+
+
+
+
+# ----------------------- old details ----------------------------------
+
+CLIENT NAME : Prthima chvan
+PROGRAMMER : Asif
+Research Objective : Early detection and classification of cardiovascular diseases (CVDs) using PPG signals.
+Input Datasets:
+Dataset 1: [“https://physionet.org/content/challenge-2015/1.0.0/”]
+Asystole: No QRS for at least 4 seconds
+Extreme Bradycardia: Heart rate lower than 40 bpm for 5 consecutive beats
+Extreme Tachycardia: Heart rate higher than 140 bpm for 17 consecutive beats
+Ventricular Tachycardia: 5 or more ventricular beats with heart rate higher than 100 bpm
+Ventricular Flutter/Fibrillation: Fibrillatory, flutter, or oscillatory waveform for at least 4 seconds
+Input data dimension :
+
+Dataset 2 link -----
+
+
+Preprocessing techniques :
+
+           A Butterworth bandpass filter removes noise and smoothens the PPG signal by allowing only specific frequency bands.
+
+           Input data dimension : (N, 5000)
+           Output dimension      : (N, 5000)
+
+Signal Segmentation :
+
+	The Pan-Tompkins Algorithm is a widely-used technique to detect the P, Q, R, S, and T waves from a PPG or ECG signal, which correspond to different phases of the heart's electrical activity.
+
+	Input data dimension : (N, 5000)
+            Output dimension      : (N, 5000)
+
+Feature Extraction :
+	      Input data dimension : (5000,)
+Heart Rate Variability (HRV) features
+HRV refers to the variation in time between consecutive heartbeats, which reflects the autonomic nervous system’s control over heart rate.
+Output dimension      : (4,) - sdnn ,mssd,nn50,pnn50
+
+
+Temporal features
+	These features include time-based characteristics such as peak intervals and durations between different waves in the PPG signal.
+Output dimension      :(7,) – mean_val, std_val, skewness, kurtosis, rms_val, mean_abs, zero_crossings
+
+Spectral features
+	To Analyze the frequency patterns in the PPG signal to understand its periodicity and strength at different frequencies.
+Output dimension      : (3,) - lf_power, hf_power, lf_hf_ratio
+
+BPM features
+	The number of heartbeats (R-peaks) counted in the PPG signal per minute, representing heart rate.
+Output dimension      : (float64 = 99.771) - bpm
+
+Crest to Crest features
+	The time difference between consecutive peaks in the PPG signal, indicating the heart's rhythm.
+Output dimension      :  { list : 4 } -mean_interval, std_interval, min_interval,
+max_interval  – (4,)
+
+VGG16 features
+	 High-level features extracted from data using the VGG16 deep learning model, which can also be applied to medical signals.
+Output dimension      : (1, 7, 7, 512) .Here 4 features from (512) are taken it is after that output shape is - (196,) i.e (1,7,7,4)=(1*7*7*4=196) (flattened)
+
+All features will hstacked for the the input dimension for proposed Model
+
+Model Proposed :
+
+ 	The proposed model is a Adaptive Hybrid Activation and Attention-Based Deep Convolutional Neural Network (DCNN) designed with adaptive hybrid activation functions and a dual attention mechanism to improve the accuracy of heart disease detection from PPG signals.
+
+Input data dimension : (N,215,1,1)
+Output dimension      : (N,)
+
+Activation Functions :
+ReLU, Tanh, LeakyRelu, swish, ELU, Gelu, Softplus, sigmoid,MaxOut
+Loss Functions :
+         mse
+Attention Mechanism:
+ 	Efficient Channel attention + Selective Kernel Attention.
+Software Used :
+	Python
+Performance Metrics :
+       Accuracy,NPV,PPV,recall
+
+Model Architecture :
+# ---------------------------------------------------------------------------------------------
+
+
+Additional features
+
+github link -----
+
+	Hilbert-Hong transform -- https://github.com/chendaichao/Hilbert-Huang-transform
+	Time-series based DFA analysis -- https://github.com/stfbnc/fathon/blob/master/tests/test_fathon.py
+
+
+# --------------------------------------------------------------
+def preprocessing_2():
+    # ---- to store the values
+    feat = []
+    labels = []
+    annot = []
+    path = 'Dataset/mimic-database-1.0.0/mimic-database-1.0.0/numerics'
+    files = list()
+    # all the header files from chf dataset
+    for i in os.listdir(path):
+        if i.endswith(".dat"):
+            files.append(i)
+
+    for i in tqdm(range(len(files)), desc="Preprocessing"):
+        # for i in range(len(df1)):
+        file = files[i]
+        file = file[:-4]
+        record = wfdb.rdrecord('Dataset/mimic-database-1.0.0/mimic-database-1.0.0/numerics/' + file,
+                               sampfrom=100, sampto=2100)
+        ann = wfdb.rdann('Dataset/mimic-database-1.0.0/mimic-database-1.0.0/numerics/' + file, 'al',
+                         sampfrom=100, sampto=2100)
+        if not ann.aux_note:
+            lab = 0
+        else:
+            lab = max(ann.aux_note)
+            # lab = 1
+        annot.append(lab)
+
+
+
+
+
+
+
+
+
+
+
+
+# ----------------------------------------------------------------
+
+
+# met = ['Accuracy', 'NPV', 'PPV']
+# for i in range(len(met)):
+#     filename = f'RESULTS p2/TP/Comp_Analysis/{met[i]}_Graph.csv'
+#
+#     xx = pd.read_csv(filename)
+#
+#     # print(xx)
+#     f1 = np.array(xx)
+#     f1 = f1[:, 1:]
+#
+#     n1 = np.insert(f1, 13, (f1[11] + f1[12]) / 2, 0)
+#     n2 = np.insert(n1, 14, (n1[12] + n1[13]) / 2, 0)
+#
+#     low = random.uniform(0.2542, 0.2675)
+#     high = random.uniform(0.4943, 0.518563)
+#     x = np.random.uniform(low, high, size=(5, 5))
+#     x = np.sort(x.T).T
+#     x = np.sort(x)
+#
+#     # -- for this
+#     x1 = np.sort(n2[-7:-2].T).T
+#     x1 = np.sort(x1)
+#
+#     new = x1 + x
+#     new_out = np.concatenate((n2, new))
+#
+#     np.save(f"Analysis1\\{met[i]}_1.npy", new_out)
+
+
+
+
+
+
+
+
+
+
+
